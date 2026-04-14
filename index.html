@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpaceStudy — Ripetizioni Spaziate</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=JetBrains+Mono:wght@300;400;500&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ===== CSS VARIABLES ===== */
+  :root {
+    --ink: #1a1008;
+    --ink-mid: #3d2e1a;
+    --ink-faint: #7a6650;
+    --paper: #f5f0e8;
+    --paper-dark: #ede5d4;
+    --paper-darker: #ddd3be;
+    --accent: #c4400a;
+    --accent-warm: #e8813a;
+    --accent-gold: #b8860b;
+    --green: #2d6a3f;
+    --blue: #1e4d72;
+    --grid: rgba(100, 80, 50, 0.12);
+    --shadow: rgba(50, 30, 10, 0.15);
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+background: var(–paper);
+color: var(–ink);
+font-family: ‘Crimson Pro’, serif;
+font-size: 17px;
+line-height: 1.6;
+min-height: 100vh;
+/* Graph paper background */
+background-image:
+linear-gradient(var(–grid) 1px, transparent 1px),
+linear-gradient(90deg, var(–grid) 1px, transparent 1px),
+linear-gradient(rgba(100,80,50,0.04) 1px, transparent 1px),
+linear-gradient(90deg, rgba(100,80,50,0.04) 1px, transparent 1px);
+background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+}
+
+/* ===== HEADER ===== */
+header {
+background: var(–ink);
+color: var(–paper);
+padding: 28px 48px 24px;
+display: flex;
+align-items: baseline;
+gap: 24px;
+box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+position: relative;
+overflow: hidden;
+}
+
+header::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 0; right: 0; bottom: 0;
+background: repeating-linear-gradient(
+90deg,
+transparent,
+transparent 60px,
+rgba(255,255,255,0.02) 60px,
+rgba(255,255,255,0.02) 61px
+);
+}
+
+.logo {
+font-family: ‘Playfair Display’, serif;
+font-size: 2rem;
+font-weight: 700;
+letter-spacing: -0.02em;
+position: relative;
+}
+
+.logo span {
+color: var(–accent-warm);
+}
+
+.tagline {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 0.7rem;
+font-weight: 300;
+color: rgba(245,240,232,0.5);
+letter-spacing: 0.12em;
+text-transform: uppercase;
+position: relative;
+}
+
+.header-stats {
+margin-left: auto;
+display: flex;
+gap: 32px;
+position: relative;
+}
+
+.stat {
+text-align: right;
+}
+
+.stat-num {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.5rem;
+font-weight: 600;
+color: var(–accent-warm);
+display: block;
+line-height: 1;
+}
+
+.stat-label {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 0.6rem;
+letter-spacing: 0.1em;
+color: rgba(245,240,232,0.4);
+text-transform: uppercase;
+}
+
+/* ===== MAIN LAYOUT ===== */
+.container {
+max-width: 1200px;
+margin: 0 auto;
+padding: 40px 40px;
+display: grid;
+grid-template-columns: 340px 1fr;
+gap: 32px;
+align-items: start;
+}
+
+/* ===== PANELS ===== */
+.panel {
+background: var(–paper);
+border: 1.5px solid var(–paper-darker);
+box-shadow: 4px 4px 0 var(–paper-darker), 8px 8px 0 rgba(0,0,0,0.04);
+position: relative;
+}
+
+.panel-header {
+background: var(–ink-mid);
+color: var(–paper);
+padding: 14px 20px;
+font-family: ‘Playfair Display’, serif;
+font-size: 0.95rem;
+font-weight: 600;
+letter-spacing: 0.02em;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.panel-header .icon {
+font-size: 1rem;
+opacity: 0.7;
+}
+
+.panel-body {
+padding: 24px 20px;
+}
+
+/* ===== FORM ===== */
+.form-group {
+margin-bottom: 18px;
+}
+
+label {
+display: block;
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 0.65rem;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: var(–ink-faint);
+margin-bottom: 6px;
+}
+
+input[type=“text”],
+input[type=“date”],
+select {
+width: 100%;
+padding: 10px 14px;
+background: white;
+border: 1.5px solid var(–paper-darker);
+color: var(–ink);
+font-family: ‘Crimson Pro’, serif;
+font-size: 1rem;
+outline: none;
+transition: border-color 0.2s;
+}
+
+input[type=“text”]:focus,
+input[type=“date”]:focus {
+border-color: var(–accent);
+box-shadow: 2px 2px 0 rgba(196,64,10,0.15);
+}
+
+.btn {
+display: block;
+width: 100%;
+padding: 12px 20px;
+background: var(–accent);
+color: var(–paper);
+border: none;
+font-family: ‘Playfair Display’, serif;
+font-size: 1rem;
+font-weight: 600;
+cursor: pointer;
+letter-spacing: 0.03em;
+transition: background 0.2s, transform 0.1s;
+box-shadow: 3px 3px 0 var(–ink-mid);
+}
+
+.btn:hover { background: #a83508; }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(–ink-mid); }
+
+.btn-small {
+display: inline-block;
+width: auto;
+padding: 4px 12px;
+font-size: 0.75rem;
+box-shadow: 2px 2px 0 var(–ink-mid);
+}
+
+.btn-green {
+background: var(–green);
+}
+.btn-green:hover { background: #1e4d2e; }
+
+.btn-ghost {
+background: transparent;
+color: var(–ink-faint);
+border: 1.5px solid var(–paper-darker);
+box-shadow: none;
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 0.7rem;
+letter-spacing: 0.06em;
+}
+.btn-ghost:hover { background: var(–paper-dark); }
+
+/* ===== INTERVAL VISUALIZER ===== */
+.interval-viz {
+margin-top: 20px;
+padding-top: 18px;
+border-top: 1px dashed var(–paper-darker);
+}
+
+.interval-viz-label {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 0.6rem;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: var(–ink-faint);
+margin-bottom: 10px;
+}
+
+.interval-dots {
+display: flex;
+align-items: center;
+gap: 0;
+flex-wrap: wrap;
+gap: 4px;
+}
+
+.idot {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 3px;
+}
+
+.idot-circle {
+width: 28px;
+height: 28px;
+border-radius: 50%;
+background: var(–paper-dark);
+border: 1.5px solid var(–paper-darker);
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 0.6rem;
+font-weight: 500;
+color: var(–ink-faint);
+transition: all 0.3s;
+}
+
+.idot-label {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 0.5rem;
+color: var(–ink-faint);
+letter-spacing: 0.04em;
+}
+
+.idot-line {
+width: 12px;
+height: 1.5px;
+background: var(–paper-darker);
+margin-top: -8px;
+}
+
+/* ===== TODAY PANEL ===== */
+.today-panel {
+margin-bottom: 16px;
+border: 2px solid var(–accent);
+box-shadow: 4px 4px 0 rgba(196,64,10,0.2);
+}
+
+.today-panel .panel-header {
+background: var(–accent);
+}
+
+.today-empty {
+padding: 24px 20px;
+text-align: center;
+font-style: italic;
+color: var(–ink-faint);
+font-size: 0.95rem;
+}
+
+/* ===== STUDY ITEMS ===== */
+.study-item {
+padding: 14px 20px;
+border-bottom: 1px dashed var(–paper-darker);
+display: flex;
+align-items: center;
+gap: 12px;
+transition: background 0.15s;
+animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+from { opacity: 0; transform: translateX(-10px); }
+to { opacity: 1; transform: translateX(0); }
+}
+
+.study-item:hover { background: var(–paper-dark); }
+.study-item:last-child { border-bottom: none; }
+
+.item-badge {
+width: 32px;
+height: 32px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 0.65rem;
+font-weight: 500;
+flex-shrink: 0;
+border: 1.5px solid;
+}
+
+.badge-due { background: rgba(196,64,10,0.12); color: var(–accent); border-color: var(–accent); }
+.badge-late { background: rgba(139,0,0,0.12); color: #8b0000; border-color: #8b0000; }
+.badge-upcoming { background: rgba(29,77,114,0.08); color: var(–blue); border-color: var(–blue); }
+.badge-done { background: rgba(45,106,63,0.1); color: var(–green); border-color: var(–green); }
+
+.item-info { flex: 1; min-width: 0; }
+
+.item-chapter {
+font-family: ‘Playfair Display’, serif;
+font-weight: 600;
+font-size: 0.95rem;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+color: var(–ink);
+}
+
+.item-meta {
+display: flex;
+gap: 12px;
+margin-top: 2px;
+flex-wrap: wrap;
+}
+
+.meta-chip {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 0.6rem;
+letter-spacing: 0.06em;
+color: var(–ink-faint);
+display: flex;
+align-items: center;
+gap: 3px;
+}
+
+.late-label {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 0.6rem;
+background: rgba(139,0,0,0.1);
+color: #8b0000;
+padding: 1px 6px;
+letter-spacing: 0.06em;
+border: 1px solid rgba(139,0,0,0.2);
+}
+
+.item-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+/* ===== CALENDAR VIEW ===== */
+.calendar-section {
+margin-top: 24px;
+}
+
+.month-group {
+margin-bottom: 20px;
+}
+
+.month-label {
+font-family: ‘Playfair Display’, serif;
+font-size: 0.85rem;
+font-weight: 700;
+color: var(–ink-faint);
+text-transform: uppercase;
+letter-spacing: 0.12em;
+padding: 6px 20px;
+background: var(–paper-dark);
+border-bottom: 1px solid var(–paper-darker);
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+/* ===== TABS ===== */
+.tabs {
+display: flex;
+border-bottom: 2px solid var(–paper-darker);
+margin-bottom: 0;
+background: var(–paper-dark);
+}
+
+.tab {
+padding: 10px 20px;
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 0.68rem;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+color: var(–ink-faint);
+cursor: pointer;
+border: none;
+background: transparent;
+border-bottom: 2.5px solid transparent;
+margin-bottom: -2px;
+transition: all 0.2s;
+}
+
+.tab:hover { color: var(–ink); background: var(–paper); }
+.tab.active { color: var(–accent); border-bottom-color: var(–accent); background: var(–paper); }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* ===== CHAPTERS LIST ===== */
+.chapter-card {
+padding: 14px 20px;
+border-bottom: 1px dashed var(–paper-darker);
+animation: slideIn 0.3s ease;
+}
+
+.chapter-card:last-child { border-bottom: none; }
+
+.chapter-card-header {
+display: flex;
+align-items: center;
+gap: 10px;
+margin-bottom: 8px;
+}
+
+.chapter-title {
+font-family: ‘Playfair Display’, serif;
+font-weight: 600;
+font-size: 1rem;
+flex: 1;
+}
+
+.chapter-dates {
+display: flex;
+gap: 6px;
+flex-wrap: wrap;
+}
+
+.date-chip {
+padding: 3px 8px;
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 0.58rem;
+border: 1px solid var(–paper-darker);
+display: flex;
+align-items: center;
+gap: 4px;
+letter-spacing: 0.04em;
+}
+
+.date-chip.past { background: rgba(45,106,63,0.08); color: var(–green); border-color: rgba(45,106,63,0.3); }
+.date-chip.today { background: rgba(196,64,10,0.1); color: var(–accent); border-color: var(–accent); font-weight: 500; }
+.date-chip.future { color: var(–ink-faint); }
+.date-chip.completed { background: rgba(45,106,63,0.12); color: var(–green); border-color: rgba(45,106,63,0.3); text-decoration: line-through; opacity: 0.7; }
+
+/* ===== EXPORT ===== */
+.export-bar {
+padding: 14px 20px;
+background: var(–paper-dark);
+border-top: 1.5px solid var(–paper-darker);
+display: flex;
+gap: 10px;
+justify-content: flex-end;
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+padding: 48px 20px;
+text-align: center;
+}
+
+.empty-icon {
+font-size: 3rem;
+margin-bottom: 16px;
+opacity: 0.3;
+display: block;
+}
+
+.empty-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.2rem;
+font-weight: 600;
+color: var(–ink-faint);
+margin-bottom: 8px;
+}
+
+.empty-sub {
+font-size: 0.9rem;
+color: var(–ink-faint);
+font-style: italic;
+}
+
+/* ===== TOAST ===== */
+.toast {
+position: fixed;
+bottom: 32px;
+right: 32px;
+background: var(–ink);
+color: var(–paper);
+padding: 14px 20px;
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 0.78rem;
+letter-spacing: 0.05em;
+box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+transform: translateY(80px);
+opacity: 0;
+transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+z-index: 100;
+max-width: 300px;
+}
+
+.toast.show {
+transform: translateY(0);
+opacity: 1;
+}
+
+/* ===== PROGRESS RING ===== */
+.progress-ring-wrap {
+display: flex;
+justify-content: center;
+margin: 16px 0;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(–paper-dark); }
+::-webkit-scrollbar-thumb { background: var(–paper-darker); }
+::-webkit-scrollbar-thumb:hover { background: var(–ink-faint); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 860px) {
+.container { grid-template-columns: 1fr; padding: 20px; }
+header { padding: 20px 24px; flex-wrap: wrap; }
+.header-stats { margin-left: 0; width: 100%; }
+}
+
+/* ===== MODAL ===== */
+.modal-bg {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(26,16,8,0.6);
+z-index: 50;
+align-items: center;
+justify-content: center;
+}
+.modal-bg.open { display: flex; }
+.modal {
+background: var(–paper);
+border: 2px solid var(–ink-mid);
+box-shadow: 8px 8px 0 rgba(0,0,0,0.2);
+max-width: 480px;
+width: 90%;
+max-height: 80vh;
+overflow-y: auto;
+}
+.modal-header {
+background: var(–ink-mid);
+color: var(–paper);
+padding: 14px 20px;
+font-family: ‘Playfair Display’, serif;
+font-size: 1rem;
+font-weight: 600;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.modal-close {
+background: none;
+border: none;
+color: var(–paper);
+cursor: pointer;
+font-size: 1.2rem;
+opacity: 0.6;
+padding: 0 4px;
+}
+.modal-close:hover { opacity: 1; }
+.modal-body { padding: 24px 20px; }
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="logo">Space<span>Study</span></div>
+  <div class="tagline">Ebbinghaus Spaced Repetition System</div>
+  <div class="header-stats">
+    <div class="stat">
+      <span class="stat-num" id="stat-today">0</span>
+      <span class="stat-label">Oggi</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="stat-late">0</span>
+      <span class="stat-label">In ritardo</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="stat-total">0</span>
+      <span class="stat-label">Capitoli</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- LEFT: Input Panel -->
+  <div>
+    <div class="panel">
+      <div class="panel-header"><span class="icon">✦</span> Aggiungi Capitolo</div>
+      <div class="panel-body">
+        <div class="form-group">
+          <label>📅 Data di studio</label>
+          <input type="date" id="input-date">
+        </div>
+        <div class="form-group">
+          <label>📖 Capitolo / Argomento</label>
+          <input type="text" id="input-chapter" placeholder="es. Analisi — Limiti e continuità">
+        </div>
+        <div class="form-group">
+          <label>🏷️ Materia (opzionale)</label>
+          <input type="text" id="input-subject" placeholder="es. Matematica, Economia...">
+        </div>
+        <button class="btn" onclick="addChapter()">+ Aggiungi al Piano</button>
+
+```
+    <div class="interval-viz">
+      <div class="interval-viz-label">◈ Curva di Ebbinghaus — intervalli</div>
+      <div class="interval-dots" id="interval-dots"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Theory box -->
+<div class="panel" style="margin-top:20px;">
+  <div class="panel-header"><span class="icon">◈</span> Come funziona</div>
+  <div class="panel-body" style="font-size:0.88rem; color: var(--ink-mid); line-height:1.7;">
+    <p>Il sistema calcola automaticamente <strong>6 date di ripasso</strong> ottimizzate secondo la <em>curva dell'oblio di Ebbinghaus</em>:</p>
+    <br>
+    <div style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; line-height:2; color:var(--ink-faint);">
+      R1 → +1 giorno &nbsp;&nbsp;(consolidamento)<br>
+      R2 → +3 giorni &nbsp;&nbsp;(rinforzo)<br>
+      R3 → +7 giorni &nbsp;&nbsp;(1 settimana)<br>
+      R4 → +14 giorni &nbsp;(2 settimane)<br>
+      R5 → +30 giorni &nbsp;(1 mese)<br>
+      R6 → +60 giorni &nbsp;(memoria a lungo termine)
+    </div>
+    <br>
+    <p style="font-style:italic; color:var(--ink-faint); font-size:0.82rem;">Ogni ripasso conferma la memorizzazione e sposta automaticamente la data al prossimo intervallo.</p>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- RIGHT: Main View -->
+
+  <div>
+    <!-- Today's dashboard -->
+    <div class="panel today-panel" id="today-panel">
+      <div class="panel-header"><span class="icon">★</span> Oggi — <span id="today-date-label"></span></div>
+      <div id="today-list"></div>
+    </div>
+
+```
+<!-- Full calendar -->
+<div class="panel">
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('calendar')">📅 Calendario</button>
+    <button class="tab" onclick="switchTab('chapters')">📚 Capitoli</button>
+  </div>
+
+  <div class="tab-content active" id="tab-calendar">
+    <div id="calendar-list"></div>
+    <div class="export-bar">
+      <button class="btn btn-ghost" onclick="exportCSV()">↓ Esporta CSV</button>
+      <button class="btn btn-ghost" onclick="exportJSON()">↓ Backup JSON</button>
+      <button class="btn btn-ghost" onclick="importJSON()">↑ Importa JSON</button>
+      <input type="file" id="import-file" accept=".json" style="display:none" onchange="handleImport(event)">
+    </div>
+  </div>
+
+  <div class="tab-content" id="tab-chapters">
+    <div id="chapters-list"></div>
+    <div class="export-bar">
+      <button class="btn btn-ghost" style="color:#8b0000; border-color:#8b0000;" onclick="clearAll()">⚠ Cancella tutto</button>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- Toast -->
+
+<div class="toast" id="toast"></div>
+
+<!-- Modal: confirm ripasso -->
+
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <div class="modal-header">
+      Conferma Ripasso
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+// ===== CONSTANTS =====
+const INTERVALS = [1, 3, 7, 14, 30, 60]; // giorni
+const INTERVAL_LABELS = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6'];
+const STORAGE_KEY = 'spacestudy_v1';
+
+// ===== STATE =====
+let chapters = [];
+let pendingAction = null;
+
+// ===== INIT =====
+function init() {
+  // Set today's date as default
+  const today = getTodayStr();
+  document.getElementById('input-date').value = today;
+  document.getElementById('today-date-label').textContent = formatDateFull(today);
+
+  // Load data
+  loadData();
+  renderAll();
+  renderIntervalDots();
+
+  // Enter key on chapter input
+  document.getElementById('input-chapter').addEventListener('keydown', e => {
+    if (e.key === 'Enter') addChapter();
+  });
+}
+
+// ===== DATE UTILS =====
+function getTodayStr() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function addDays(dateStr, days) {
+  const d = new Date(dateStr + 'T12:00:00');
+  d.setDate(d.getDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+function daysDiff(dateStr1, dateStr2) {
+  // dateStr2 - dateStr1 in days
+  const a = new Date(dateStr1 + 'T12:00:00');
+  const b = new Date(dateStr2 + 'T12:00:00');
+  return Math.round((b - a) / 86400000);
+}
+
+function formatDate(dateStr) {
+  const d = new Date(dateStr + 'T12:00:00');
+  return d.toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit' });
+}
+
+function formatDateFull(dateStr) {
+  const d = new Date(dateStr + 'T12:00:00');
+  return d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
+}
+
+function formatMonth(dateStr) {
+  const d = new Date(dateStr + 'T12:00:00');
+  return d.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
+}
+
+function getMonthKey(dateStr) {
+  return dateStr.slice(0, 7);
+}
+
+// ===== DATA =====
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) chapters = JSON.parse(raw);
+  } catch(e) { chapters = []; }
+}
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(chapters));
+}
+
+// ===== CORE LOGIC =====
+function computeReviewDates(studyDate) {
+  return INTERVALS.map(d => addDays(studyDate, d));
+}
+
+function addChapter() {
+  const dateInput = document.getElementById('input-date').value;
+  const chapterInput = document.getElementById('input-chapter').value.trim();
+  const subjectInput = document.getElementById('input-subject').value.trim();
+
+  if (!dateInput) { showToast('⚠ Inserisci una data'); return; }
+  if (!chapterInput) { showToast('⚠ Inserisci il nome del capitolo'); return; }
+
+  const id = Date.now().toString(36);
+  const reviewDates = computeReviewDates(dateInput);
+
+  chapters.push({
+    id,
+    chapter: chapterInput,
+    subject: subjectInput,
+    studyDate: dateInput,
+    reviewDates,          // array di 6 date
+    completedReviews: [], // array di indici completati
+    addedAt: new Date().toISOString()
+  });
+
+  saveData();
+  renderAll();
+
+  document.getElementById('input-chapter').value = '';
+  document.getElementById('input-subject').value = '';
+
+  showToast(`✦ "${chapterInput}" aggiunto — 6 ripassi pianificati`);
+}
+
+// ===== RENDER ALL =====
+function renderAll() {
+  renderStats();
+  renderToday();
+  renderCalendar();
+  renderChapters();
+}
+
+function renderStats() {
+  const today = getTodayStr();
+  let todayCount = 0, lateCount = 0;
+
+  chapters.forEach(ch => {
+    ch.reviewDates.forEach((d, i) => {
+      if (ch.completedReviews.includes(i)) return;
+      const diff = daysDiff(d, today);
+      if (diff === 0) todayCount++;
+      else if (diff > 0) lateCount++;
+    });
+  });
+
+  document.getElementById('stat-today').textContent = todayCount;
+  document.getElementById('stat-late').textContent = lateCount;
+  document.getElementById('stat-total').textContent = chapters.length;
+}
+
+function renderToday() {
+  const today = getTodayStr();
+  const list = document.getElementById('today-list');
+
+  // Collect all due items for today (due + late)
+  let items = [];
+  chapters.forEach(ch => {
+    ch.reviewDates.forEach((d, i) => {
+      if (ch.completedReviews.includes(i)) return;
+      const diff = daysDiff(d, today); // positive = late, 0 = today, negative = future
+      if (diff >= 0) {
+        items.push({ ch, reviewIndex: i, date: d, diff });
+      }
+    });
+  });
+
+  // Sort: most late first
+  items.sort((a, b) => b.diff - a.diff);
+
+  if (items.length === 0) {
+    list.innerHTML = `<div class="today-empty">🎉 Nessun ripasso da fare oggi — ottimo lavoro!</div>`;
+    return;
+  }
+
+  list.innerHTML = items.map(({ ch, reviewIndex, diff }) => {
+    const isLate = diff > 0;
+    const badgeClass = isLate ? 'badge-late' : 'badge-due';
+    const badgeText = INTERVAL_LABELS[reviewIndex];
+    const lateStr = isLate ? `<span class="late-label">+${diff}gg</span>` : '';
+    const subjectStr = ch.subject ? `<span class="meta-chip">📚 ${ch.subject}</span>` : '';
+
+    return `
+    <div class="study-item">
+      <div class="item-badge ${badgeClass}">${badgeText}</div>
+      <div class="item-info">
+        <div class="item-chapter">${escHtml(ch.chapter)}</div>
+        <div class="item-meta">
+          ${subjectStr}
+          <span class="meta-chip">🗓 Studio: ${formatDate(ch.studyDate)}</span>
+          <span class="meta-chip">🔁 Ripasso ${reviewIndex + 1}/6</span>
+          ${lateStr}
+        </div>
+      </div>
+      <div class="item-actions">
+        <button class="btn btn-small btn-green" onclick="confirmDone('${ch.id}', ${reviewIndex})">✓ Fatto</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderCalendar() {
+  const today = getTodayStr();
+  const calList = document.getElementById('calendar-list');
+
+  // Build flat list of all pending reviews
+  let events = [];
+  chapters.forEach(ch => {
+    ch.reviewDates.forEach((d, i) => {
+      const completed = ch.completedReviews.includes(i);
+      events.push({ ch, reviewIndex: i, date: d, completed });
+    });
+  });
+
+  if (events.length === 0) {
+    calList.innerHTML = `<div class="empty-state">
+      <span class="empty-icon">📅</span>
+      <div class="empty-title">Nessun evento</div>
+      <div class="empty-sub">Aggiungi un capitolo per generare il piano</div>
+    </div>`;
+    return;
+  }
+
+  // Sort by date
+  events.sort((a, b) => a.date.localeCompare(b.date));
+
+  // Group by month
+  const months = {};
+  events.forEach(ev => {
+    const mk = getMonthKey(ev.date);
+    if (!months[mk]) months[mk] = [];
+    months[mk].push(ev);
+  });
+
+  calList.innerHTML = Object.entries(months).map(([mk, evs]) => {
+    const monthLabel = formatMonth(mk + '-01');
+    const rows = evs.map(({ ch, reviewIndex, date, completed }) => {
+      const diff = daysDiff(date, today);
+      let badgeClass, statusLabel;
+      if (completed) { badgeClass = 'badge-done'; statusLabel = '✓'; }
+      else if (diff > 0) { badgeClass = 'badge-late'; statusLabel = `+${diff}gg`; }
+      else if (diff === 0) { badgeClass = 'badge-due'; statusLabel = 'OGGI'; }
+      else { badgeClass = 'badge-upcoming'; statusLabel = `${Math.abs(diff)}gg`; }
+
+      const doneBtn = !completed
+        ? `<button class="btn btn-small btn-green" onclick="confirmDone('${ch.id}', ${reviewIndex})">✓</button>`
+        : `<span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--green)">completato</span>`;
+
+      const subj = ch.subject ? `<span class="meta-chip">📚 ${ch.subject}</span>` : '';
+
+      return `
+      <div class="study-item" style="${completed ? 'opacity:0.5' : ''}">
+        <div class="item-badge ${badgeClass}" style="font-size:0.55rem">${statusLabel}</div>
+        <div class="item-info">
+          <div class="item-chapter">${escHtml(ch.chapter)}</div>
+          <div class="item-meta">
+            ${subj}
+            <span class="meta-chip">📅 ${formatDateFull(date)}</span>
+            <span class="meta-chip">${INTERVAL_LABELS[reviewIndex]} — ripasso ${reviewIndex+1}/6</span>
+          </div>
+        </div>
+        <div class="item-actions">${doneBtn}</div>
+      </div>`;
+    }).join('');
+
+    return `<div class="month-group">
+      <div class="month-label">📅 ${monthLabel.toUpperCase()}</div>
+      ${rows}
+    </div>`;
+  }).join('');
+}
+
+function renderChapters() {
+  const today = getTodayStr();
+  const list = document.getElementById('chapters-list');
+
+  if (chapters.length === 0) {
+    list.innerHTML = `<div class="empty-state">
+      <span class="empty-icon">📚</span>
+      <div class="empty-title">Nessun capitolo</div>
+      <div class="empty-sub">Inizia aggiungendo il tuo primo argomento di studio</div>
+    </div>`;
+    return;
+  }
+
+  list.innerHTML = chapters.map(ch => {
+    const datechips = ch.reviewDates.map((d, i) => {
+      let cls = 'future';
+      const completed = ch.completedReviews.includes(i);
+      if (completed) cls = 'completed';
+      else if (d === today) cls = 'today';
+      else if (d < today) cls = 'past';
+
+      return `<span class="date-chip ${cls}" title="${INTERVAL_LABELS[i]} — ${INTERVALS[i]} giorni">
+        ${INTERVAL_LABELS[i]} ${formatDate(d)}${completed ? ' ✓' : ''}
+      </span>`;
+    }).join('');
+
+    const progress = ch.completedReviews.length;
+    const subj = ch.subject ? `<span class="meta-chip" style="font-size:0.7rem">📚 ${ch.subject}</span>` : '';
+
+    return `
+    <div class="chapter-card">
+      <div class="chapter-card-header">
+        <div class="chapter-title">${escHtml(ch.chapter)}</div>
+        <button class="btn btn-small btn-ghost" onclick="deleteChapter('${ch.id}')" style="color:#8b0000;border-color:#8b0000">✕</button>
+      </div>
+      <div class="item-meta" style="margin-bottom:8px">
+        ${subj}
+        <span class="meta-chip">📖 Studiato: ${formatDateFull(ch.studyDate)}</span>
+        <span class="meta-chip" style="color:var(--green)">◉ ${progress}/6 ripassi</span>
+      </div>
+      <div class="chapter-dates">${datechips}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderIntervalDots() {
+  const container = document.getElementById('interval-dots');
+  const dots = INTERVALS.map((d, i) => {
+    const label = d < 7 ? `${d}g` : d < 30 ? `${d}g` : `${d}g`;
+    return `
+      ${i > 0 ? '<div class="idot-line"></div>' : ''}
+      <div class="idot">
+        <div class="idot-circle">${label}</div>
+        <div class="idot-label">${INTERVAL_LABELS[i]}</div>
+      </div>`;
+  }).join('');
+  container.innerHTML = dots;
+}
+
+// ===== ACTIONS =====
+function confirmDone(chapterId, reviewIndex) {
+  const ch = chapters.find(c => c.id === chapterId);
+  if (!ch) return;
+
+  const nextIndex = reviewIndex + 1;
+  const nextReview = nextIndex < INTERVALS.length
+    ? `Prossimo ripasso: ${formatDateFull(ch.reviewDates[nextIndex])} (${INTERVAL_LABELS[nextIndex]})`
+    : `✦ Memorizzazione a lungo termine completata!`;
+
+  const body = document.getElementById('modal-body');
+  body.innerHTML = `
+    <p style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;margin-bottom:8px">
+      "${escHtml(ch.chapter)}"
+    </p>
+    <p style="color:var(--ink-faint);font-size:0.9rem;margin-bottom:16px">
+      Stai completando il ripasso <strong>${INTERVAL_LABELS[reviewIndex]}</strong> (${INTERVALS[reviewIndex]} giorni).
+    </p>
+    <p style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--green);margin-bottom:24px">
+      → ${nextReview}
+    </p>
+    <div style="display:flex;gap:12px">
+      <button class="btn btn-green" style="flex:1" onclick="markDone('${chapterId}', ${reviewIndex})">✓ Conferma ripasso</button>
+      <button class="btn btn-ghost" style="flex:0.5" onclick="closeModal()">Annulla</button>
+    </div>`;
+
+  document.getElementById('modal-bg').classList.add('open');
+}
+
+function markDone(chapterId, reviewIndex) {
+  const ch = chapters.find(c => c.id === chapterId);
+  if (!ch) return;
+  if (!ch.completedReviews.includes(reviewIndex)) {
+    ch.completedReviews.push(reviewIndex);
+  }
+  saveData();
+  renderAll();
+  closeModal();
+
+  const remaining = INTERVALS.length - ch.completedReviews.length;
+  if (remaining === 0) {
+    showToast(`🏆 "${ch.chapter}" — memorizzazione completata!`);
+  } else {
+    showToast(`✓ Ripasso segnato — ${remaining} ripassi rimanenti`);
+  }
+}
+
+function deleteChapter(id) {
+  if (!confirm('Eliminare questo capitolo e tutti i suoi ripassi?')) return;
+  chapters = chapters.filter(c => c.id !== id);
+  saveData();
+  renderAll();
+  showToast('Capitolo eliminato');
+}
+
+function clearAll() {
+  if (!confirm('Sei sicuro di voler cancellare TUTTI i capitoli? Questa azione è irreversibile.')) return;
+  chapters = [];
+  saveData();
+  renderAll();
+  showToast('Tutti i dati cancellati');
+}
+
+// ===== EXPORT / IMPORT =====
+function exportCSV() {
+  const today = getTodayStr();
+  const rows = [['Capitolo', 'Materia', 'Data Studio', 'R1', 'R2', 'R3', 'R4', 'R5', 'R6']];
+
+  chapters.forEach(ch => {
+    rows.push([
+      `"${ch.chapter}"`,
+      `"${ch.subject || ''}"`,
+      ch.studyDate,
+      ...ch.reviewDates
+    ]);
+  });
+
+  const csv = rows.map(r => r.join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  downloadFile(blob, `spacestudy_${today}.csv`);
+  showToast('📊 CSV esportato');
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(chapters, null, 2)], { type: 'application/json' });
+  downloadFile(blob, `spacestudy_backup_${getTodayStr()}.json`);
+  showToast('💾 Backup JSON esportato');
+}
+
+function importJSON() {
+  document.getElementById('import-file').click();
+}
+
+function handleImport(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (!Array.isArray(data)) throw new Error();
+      chapters = data;
+      saveData();
+      renderAll();
+      showToast(`✦ Importati ${chapters.length} capitoli`);
+    } catch {
+      showToast('⚠ File non valido');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+function downloadFile(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ===== TABS =====
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach((t, i) => {
+    t.classList.toggle('active', ['calendar','chapters'][i] === name);
+  });
+  document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+// ===== MODAL =====
+function closeModal() {
+  document.getElementById('modal-bg').classList.remove('open');
+}
+
+document.getElementById('modal-bg').addEventListener('click', e => {
+  if (e.target === document.getElementById('modal-bg')) closeModal();
+});
+
+// ===== TOAST =====
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ===== UTILS =====
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ===== START =====
+init();
+</script>
+
+</body>
+</html>
